@@ -1,0 +1,486 @@
+<style>
+.qz-wrap{font-family:Arial,sans-serif;background:#F0FAF8;color:#0A1E1A;line-height:1.6;font-size:15px;max-width:780px;margin:0 auto;}
+.qz-hero{background:linear-gradient(135deg,#1A5C3A 0%,#0D3D28 60%,#061A10 100%);color:#fff;padding:36px 28px 28px;border-radius:12px;margin-bottom:20px;text-align:center;}
+.qz-hero h1{font-size:24px;font-weight:900;margin:0 0 8px;}
+.qz-hero h1 span{color:#F5C400;}
+.qz-hero p{font-size:13px;color:rgba(255,255,255,.8);margin:0;}
+.qz-badge{display:inline-block;background:rgba(245,196,0,.2);border:1px solid rgba(245,196,0,.4);color:#F5C400;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:30px;margin-bottom:12px;}
+/* PROGRESS */
+.qz-progress-wrap{background:#fff;border:1px solid #A8DDD4;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.qz-progress-bar{flex:1;background:#E0F5F0;border-radius:20px;height:10px;overflow:hidden;}
+.qz-progress-fill{height:100%;background:linear-gradient(90deg,#1A5C3A,#F5C400);border-radius:20px;transition:width .5s ease;}
+.qz-progress-text{font-size:12px;font-weight:700;color:#084D3E;white-space:nowrap;}
+/* PREGUNTA */
+.qz-card{background:#fff;border:1px solid #A8DDD4;border-radius:14px;padding:24px;margin-bottom:16px;box-shadow:0 2px 14px rgba(13,110,90,.08);display:none;}
+.qz-card.active{display:block;animation:fadeUp .35s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.qz-num{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;}
+.qz-num-badge{background:#1A5C3A;color:#fff;font-size:12px;font-weight:900;padding:4px 12px;border-radius:20px;}
+.qz-num-cat{background:#E0F5F0;color:#084D3E;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;}
+.qz-question{font-size:16px;font-weight:700;color:#0A1E1A;margin-bottom:18px;line-height:1.5;}
+/* OPCIONES */
+.qz-options{display:flex;flex-direction:column;gap:10px;}
+.qz-opt{display:flex;align-items:center;gap:12px;background:#F0FAF8;border:2px solid #A8DDD4;border-radius:10px;padding:13px 16px;cursor:pointer;transition:all .2s;user-select:none;}
+.qz-opt:hover{border-color:#1A5C3A;background:#E0F5F0;}
+.qz-opt.correct{border-color:#1A8C5B!important;background:#EDFAF3!important;pointer-events:none;}
+.qz-opt.incorrect{border-color:#D40000!important;background:#FFEBEB!important;pointer-events:none;}
+.qz-opt.disabled{pointer-events:none;opacity:.65;}
+.qz-opt-letter{width:30px;height:30px;border-radius:50%;background:#A8DDD4;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#084D3E;flex-shrink:0;transition:all .2s;}
+.qz-opt.correct .qz-opt-letter{background:#1A8C5B;color:#fff;}
+.qz-opt.incorrect .qz-opt-letter{background:#D40000;color:#fff;}
+.qz-opt-text{font-size:14px;color:#0A2E28;line-height:1.4;}
+/* FEEDBACK */
+.qz-feedback{border-radius:10px;padding:13px 16px;margin-top:14px;font-size:13px;display:none;}
+.qz-feedback.show{display:flex;gap:10px;align-items:flex-start;}
+.qz-feedback.ok{background:#EDFAF3;border:1px solid #B8F0D3;color:#1A5C3A;}
+.qz-feedback.no{background:#FFEBEB;border:1px solid #F7B8B8;color:#7A1A1A;}
+.qz-feedback-icon{font-size:18px;flex-shrink:0;}
+/* BOTÓN SIGUIENTE */
+.qz-next{display:none;background:#1A5C3A;color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;transition:background .2s;}
+.qz-next:hover{background:#0D3D28;}
+.qz-next.show{display:inline-flex;align-items:center;gap:8px;}
+/* PANTALLA INICIO */
+.qz-start{text-align:center;padding:20px 0;}
+.qz-start-icon{font-size:56px;margin-bottom:12px;}
+.qz-start h2{font-size:20px;font-weight:900;color:#1A5C3A;margin:0 0 8px;}
+.qz-start p{font-size:13px;color:#084D3E;margin:0 0 20px;line-height:1.65;}
+.qz-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:24px;}
+.qz-info-card{background:#E0F5F0;border-radius:10px;padding:14px;text-align:center;}
+.qz-info-card .num{font-size:24px;font-weight:900;color:#1A5C3A;}
+.qz-info-card .lbl{font-size:11px;color:#084D3E;margin-top:2px;}
+.qz-start-btn{background:#1A5C3A;color:#fff;border:none;border-radius:10px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s;}
+.qz-start-btn:hover{background:#0D3D28;}
+/* RESULTADO FINAL */
+.qz-result{display:none;text-align:center;padding:20px 0;}
+.qz-result-circle{width:120px;height:120px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.qz-result-circle .score{font-size:36px;font-weight:900;line-height:1;}
+.qz-result-circle .total{font-size:14px;font-weight:600;opacity:.85;}
+.qz-result h2{font-size:20px;font-weight:900;margin:0 0 8px;}
+.qz-result p{font-size:13px;color:#084D3E;margin:0 0 20px;}
+.qz-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:22px;}
+.qz-result-item{border-radius:8px;padding:10px;text-align:center;font-size:12px;font-weight:700;}
+.qz-retry-btn{background:#1A5C3A;color:#fff;border:none;border-radius:10px;padding:13px 32px;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;}
+.qz-retry-btn:hover{background:#0D3D28;}
+/* TIMER */
+.qz-timer{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#084D3E;}
+.qz-timer-bar{width:60px;background:#E0F5F0;border-radius:10px;height:6px;overflow:hidden;}
+.qz-timer-fill{height:100%;background:#1A5C3A;border-radius:10px;transition:width .5s linear;}
+</style>
+
+<div class="qz-wrap">
+
+<!-- HERO -->
+<div class="qz-hero">
+  <div class="qz-badge">🔧 Unidad 4 · Curso de Instructores</div>
+  <h1>Quiz: <span>Mecánica Básica</span></h1>
+  <p>Pon a prueba tus conocimientos sobre los sistemas del vehículo</p>
+</div>
+
+<!-- PANTALLA DE INICIO -->
+<div class="qz-card active" id="qz-inicio">
+  <div class="qz-start">
+    <div class="qz-start-icon">🔧</div>
+    <h2>¿Listo para el desafío?</h2>
+    <div style="background:#FFFBEB;border:1px solid #F7E6B8;border-radius:10px;padding:14px 16px;margin-bottom:16px;text-align:left;">
+      <p style="font-size:13px;font-weight:700;color:#6C4A1A;margin:0 0 5px;">📌 Importante antes de comenzar</p>
+      <p style="font-size:13px;color:#3A2A00;margin:0;line-height:1.65;">Este quiz es una <strong>herramienta de práctica y autoevaluación</strong>. Su propósito es ayudarte a identificar qué temas dominas y en cuáles puedes reforzar tu conocimiento. El resultado <strong>no cuenta como nota oficial</strong> ni afecta tu aprobación de la unidad — es simplemente un espacio para que practiques con total libertad y confianza.</p>
+    </div>
+    <p>Este quiz tiene <strong>15 preguntas</strong> sobre mecánica básica automotriz — motor, frenos, sistema eléctrico, neumáticos, fluidos, mantenimiento y diagnóstico de fallas. Lee cada pregunta con calma y selecciona la mejor respuesta.</p>
+    <div class="qz-info-grid">
+      <div class="qz-info-card"><div class="num">15</div><div class="lbl">Preguntas</div></div>
+      <div class="qz-info-card"><div class="num">7</div><div class="lbl">Temas</div></div>
+      <div class="qz-info-card"><div class="num">10</div><div class="lbl">Aprobación mínima</div></div>
+      <div class="qz-info-card"><div class="num">♾️</div><div class="lbl">Intentos ilimitados</div></div>
+    </div>
+    <button class="qz-start-btn" onclick="startQuiz()">¡Comenzar Quiz! →</button>
+  </div>
+</div>
+
+<!-- BARRA DE PROGRESO (oculta al inicio) -->
+<div class="qz-progress-wrap" id="qz-progress-wrap" style="display:none;">
+  <div class="qz-timer">
+    ⏱️
+    <div class="qz-timer-bar"><div class="qz-timer-fill" id="qz-timer-fill" style="width:100%"></div></div>
+    <span id="qz-timer-text">30</span>s
+  </div>
+  <div class="qz-progress-bar"><div class="qz-progress-fill" id="qz-pfill" style="width:0%"></div></div>
+  <div class="qz-progress-text"><span id="qz-current">0</span> / 15</div>
+</div>
+
+<!-- Q1 -->
+<div class="qz-card" id="q1">
+  <div class="qz-num"><span class="qz-num-badge">1 de 15</span><span class="qz-num-cat">🔩 Motor</span></div>
+  <p class="qz-question">¿Cuál es el orden correcto de las cuatro fases del motor de combustión interna?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,1,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Compresión → Admisión → Escape → Explosión</span></div>
+    <div class="qz-opt" onclick="answer(this,1,true)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Admisión → Compresión → Explosión → Escape</span></div>
+    <div class="qz-opt" onclick="answer(this,1,false)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">Explosión → Admisión → Compresión → Escape</span></div>
+    <div class="qz-opt" onclick="answer(this,1,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">Admisión → Explosión → Compresión → Escape</span></div>
+  </div>
+  <div class="qz-feedback" id="fb1"><span class="qz-feedback-icon"></span><span id="fb1-text"></span></div>
+  <button class="qz-next" id="next1" onclick="nextQ(2)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q2 -->
+<div class="qz-card" id="q2">
+  <div class="qz-num"><span class="qz-num-badge">2 de 15</span><span class="qz-num-cat">🔩 Motor</span></div>
+  <p class="qz-question">¿Qué componente del motor convierte el movimiento lineal de los pistones en movimiento rotativo?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,2,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Árbol de levas</span></div>
+    <div class="qz-opt" onclick="answer(this,2,false)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Bomba de aceite</span></div>
+    <div class="qz-opt" onclick="answer(this,2,true)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">Cigüeñal</span></div>
+    <div class="qz-opt" onclick="answer(this,2,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">Alternador</span></div>
+  </div>
+  <div class="qz-feedback" id="fb2"><span class="qz-feedback-icon"></span><span id="fb2-text"></span></div>
+  <button class="qz-next" id="next2" onclick="nextQ(3)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q3 -->
+<div class="qz-card" id="q3">
+  <div class="qz-num"><span class="qz-num-badge">3 de 15</span><span class="qz-num-cat">🔩 Motor</span></div>
+  <p class="qz-question">¿Qué indica el humo de color BLANCO saliendo del tubo de escape de forma continua?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,3,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">El motor está quemando aceite</span></div>
+    <div class="qz-opt" onclick="answer(this,3,true)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Refrigerante ingresando al motor (posible junta de culata)</span></div>
+    <div class="qz-opt" onclick="answer(this,3,false)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">Exceso de combustible en la mezcla</span></div>
+    <div class="qz-opt" onclick="answer(this,3,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">Es condensación normal, no hay problema</span></div>
+  </div>
+  <div class="qz-feedback" id="fb3"><span class="qz-feedback-icon"></span><span id="fb3-text"></span></div>
+  <button class="qz-next" id="next3" onclick="nextQ(4)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q4 -->
+<div class="qz-card" id="q4">
+  <div class="qz-num"><span class="qz-num-badge">4 de 15</span><span class="qz-num-cat">🛑 Frenos</span></div>
+  <p class="qz-question">¿Qué hace el sistema ABS cuando se pisa el freno a fondo en una emergencia?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,4,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Bloquea las ruedas para frenar más rápido</span></div>
+    <div class="qz-opt" onclick="answer(this,4,true)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Evita el bloqueo de ruedas permitiendo mantener el control de dirección</span></div>
+    <div class="qz-opt" onclick="answer(this,4,false)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">Activa automáticamente el freno de mano</span></div>
+    <div class="qz-opt" onclick="answer(this,4,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">Aumenta la presión del líquido de frenos</span></div>
+  </div>
+  <div class="qz-feedback" id="fb4"><span class="qz-feedback-icon"></span><span id="fb4-text"></span></div>
+  <button class="qz-next" id="next4" onclick="nextQ(5)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q5 -->
+<div class="qz-card" id="q5">
+  <div class="qz-num"><span class="qz-num-badge">5 de 15</span><span class="qz-num-cat">🛑 Frenos</span></div>
+  <p class="qz-question">Un instructor nota que el pedal de freno llega casi hasta el piso al pisarlo. ¿Cuál es la acción correcta?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,5,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Continuar la práctica con precaución extra</span></div>
+    <div class="qz-opt" onclick="answer(this,5,false)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Agregar líquido de frenos y continuar</span></div>
+    <div class="qz-opt" onclick="answer(this,5,true)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">No realizar la práctica y llevar el vehículo al taller de inmediato</span></div>
+    <div class="qz-opt" onclick="answer(this,5,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">Solo usar el freno de mano durante la práctica</span></div>
+  </div>
+  <div class="qz-feedback" id="fb5"><span class="qz-feedback-icon"></span><span id="fb5-text"></span></div>
+  <button class="qz-next" id="next5" onclick="nextQ(6)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q6 -->
+<div class="qz-card" id="q6">
+  <div class="qz-num"><span class="qz-num-badge">6 de 15</span><span class="qz-num-cat">⚡ Sistema Eléctrico</span></div>
+  <p class="qz-question">Al conectar cables puente para arrancar un vehículo con batería descargada, ¿cuál es el PRIMER cable que debe conectarse?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,6,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Cable negro (–) a la batería descargada</span></div>
+    <div class="qz-opt" onclick="answer(this,6,true)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Cable rojo (+) a la batería descargada</span></div>
+    <div class="qz-opt" onclick="answer(this,6,false)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">Cable negro (–) a la batería buena</span></div>
+    <div class="qz-opt" onclick="answer(this,6,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">El orden no importa si los cables son del mismo calibre</span></div>
+  </div>
+  <div class="qz-feedback" id="fb6"><span class="qz-feedback-icon"></span><span id="fb6-text"></span></div>
+  <button class="qz-next" id="next6" onclick="nextQ(7)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q7 -->
+<div class="qz-card" id="q7">
+  <div class="qz-num"><span class="qz-num-badge">7 de 15</span><span class="qz-num-cat">⚡ Sistema Eléctrico</span></div>
+  <p class="qz-question">¿Qué indica la luz ROJA de aceite encendida mientras el motor está en marcha?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,7,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Es hora de programar el próximo cambio de aceite</span></div>
+    <div class="qz-opt" onclick="answer(this,7,false)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">El aceite está demasiado caliente</span></div>
+    <div class="qz-opt" onclick="answer(this,7,true)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">Presión de aceite baja — riesgo de daño grave, detener el motor de inmediato</span></div>
+    <div class="qz-opt" onclick="answer(this,7,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">El nivel de aceite está por encima del máximo</span></div>
+  </div>
+  <div class="qz-feedback" id="fb7"><span class="qz-feedback-icon"></span><span id="fb7-text"></span></div>
+  <button class="qz-next" id="next7" onclick="nextQ(8)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q8 -->
+<div class="qz-card" id="q8">
+  <div class="qz-num"><span class="qz-num-badge">8 de 15</span><span class="qz-num-cat">🔘 Neumáticos</span></div>
+  <p class="qz-question">En la medida de neumático "205/55 R16", ¿qué indica el número 205?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,8,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">El diámetro del aro en pulgadas</span></div>
+    <div class="qz-opt" onclick="answer(this,8,false)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">El índice de carga en kilogramos</span></div>
+    <div class="qz-opt" onclick="answer(this,8,true)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">El ancho del neumático en milímetros</span></div>
+    <div class="qz-opt" onclick="answer(this,8,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">La velocidad máxima permitida</span></div>
+  </div>
+  <div class="qz-feedback" id="fb8"><span class="qz-feedback-icon"></span><span id="fb8-text"></span></div>
+  <button class="qz-next" id="next8" onclick="nextQ(9)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q9 -->
+<div class="qz-card" id="q9">
+  <div class="qz-num"><span class="qz-num-badge">9 de 15</span><span class="qz-num-cat">🔘 Neumáticos</span></div>
+  <p class="qz-question">¿Cuál es la profundidad mínima legal del dibujo del neumático en Ecuador?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,9,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">3 mm</span></div>
+    <div class="qz-opt" onclick="answer(this,9,true)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">1,6 mm</span></div>
+    <div class="qz-opt" onclick="answer(this,9,false)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">2 mm</span></div>
+    <div class="qz-opt" onclick="answer(this,9,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">5 mm</span></div>
+  </div>
+  <div class="qz-feedback" id="fb9"><span class="qz-feedback-icon"></span><span id="fb9-text"></span></div>
+  <button class="qz-next" id="next9" onclick="nextQ(10)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q10 -->
+<div class="qz-card" id="q10">
+  <div class="qz-num"><span class="qz-num-badge">10 de 15</span><span class="qz-num-cat">🛢️ Fluidos</span></div>
+  <p class="qz-question">¿Qué indica un nivel bajo de líquido de frenos en el depósito del vehículo?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,10,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Solo significa que hay que agregar más líquido de inmediato</span></div>
+    <div class="qz-opt" onclick="answer(this,10,true)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Posible fuga en el sistema o pastillas de freno muy desgastadas</span></div>
+    <div class="qz-opt" onclick="answer(this,10,false)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">El sistema ABS no está funcionando correctamente</span></div>
+    <div class="qz-opt" onclick="answer(this,10,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">Es normal después de muchos kilómetros de conducción</span></div>
+  </div>
+  <div class="qz-feedback" id="fb10"><span class="qz-feedback-icon"></span><span id="fb10-text"></span></div>
+  <button class="qz-next" id="next10" onclick="nextQ(11)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q11 -->
+<div class="qz-card" id="q11">
+  <div class="qz-num"><span class="qz-num-badge">11 de 15</span><span class="qz-num-cat">🔧 Mantenimiento</span></div>
+  <p class="qz-question">¿Con qué frecuencia se recomienda cambiar el aceite de motor en un vehículo de instrucción?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,11,true)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Cada 5.000 km</span></div>
+    <div class="qz-opt" onclick="answer(this,11,false)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Cada 10.000 km</span></div>
+    <div class="qz-opt" onclick="answer(this,11,false)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">Cada 20.000 km</span></div>
+    <div class="qz-opt" onclick="answer(this,11,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">Solo cuando el aceite se ponga de color negro</span></div>
+  </div>
+  <div class="qz-feedback" id="fb11"><span class="qz-feedback-icon"></span><span id="fb11-text"></span></div>
+  <button class="qz-next" id="next11" onclick="nextQ(12)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q12 -->
+<div class="qz-card" id="q12">
+  <div class="qz-num"><span class="qz-num-badge">12 de 15</span><span class="qz-num-cat">🔧 Mantenimiento</span></div>
+  <p class="qz-question">¿Qué componente del vehículo sincroniza el motor y cuya rotura puede destruirlo completamente?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,12,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Correa del alternador</span></div>
+    <div class="qz-opt" onclick="answer(this,12,false)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Correa del aire acondicionado</span></div>
+    <div class="qz-opt" onclick="answer(this,12,true)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">Correa de distribución</span></div>
+    <div class="qz-opt" onclick="answer(this,12,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">Cadena del acelerador</span></div>
+  </div>
+  <div class="qz-feedback" id="fb12"><span class="qz-feedback-icon"></span><span id="fb12-text"></span></div>
+  <button class="qz-next" id="next12" onclick="nextQ(13)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q13 -->
+<div class="qz-card" id="q13">
+  <div class="qz-num"><span class="qz-num-badge">13 de 15</span><span class="qz-num-cat">⚠️ Diagnóstico</span></div>
+  <p class="qz-question">¿Qué indica el humo de color AZUL o GRIS saliendo del tubo de escape?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,13,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">El motor está quemando combustible en exceso</span></div>
+    <div class="qz-opt" onclick="answer(this,13,false)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">Refrigerante ingresando al motor</span></div>
+    <div class="qz-opt" onclick="answer(this,13,true)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">El motor está quemando aceite</span></div>
+    <div class="qz-opt" onclick="answer(this,13,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">Es condensación normal al arrancar en frío</span></div>
+  </div>
+  <div class="qz-feedback" id="fb13"><span class="qz-feedback-icon"></span><span id="fb13-text"></span></div>
+  <button class="qz-next" id="next13" onclick="nextQ(14)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q14 -->
+<div class="qz-card" id="q14">
+  <div class="qz-num"><span class="qz-num-badge">14 de 15</span><span class="qz-num-cat">⚠️ Diagnóstico</span></div>
+  <p class="qz-question">Durante una práctica, el vehículo emite un chirrido metálico al frenar. ¿Cuál es la causa más probable?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,14,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">Los discos de freno están demasiado fríos</span></div>
+    <div class="qz-opt" onclick="answer(this,14,false)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">El líquido de frenos está bajo</span></div>
+    <div class="qz-opt" onclick="answer(this,14,true)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">Las pastillas de freno están al límite de desgaste</span></div>
+    <div class="qz-opt" onclick="answer(this,14,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">El ABS está activado innecesariamente</span></div>
+  </div>
+  <div class="qz-feedback" id="fb14"><span class="qz-feedback-icon"></span><span id="fb14-text"></span></div>
+  <button class="qz-next" id="next14" onclick="nextQ(15)">Siguiente pregunta →</button>
+</div>
+
+<!-- Q15 -->
+<div class="qz-card" id="q15">
+  <div class="qz-num"><span class="qz-num-badge">15 de 15</span><span class="qz-num-cat">🛢️ Fluidos</span></div>
+  <p class="qz-question">¿Cuál es el rango de presión de inflado típico para neumáticos de vehículos de pasajeros?</p>
+  <div class="qz-options">
+    <div class="qz-opt" onclick="answer(this,15,false)"><span class="qz-opt-letter">A</span><span class="qz-opt-text">15 – 20 PSI</span></div>
+    <div class="qz-opt" onclick="answer(this,15,false)"><span class="qz-opt-letter">B</span><span class="qz-opt-text">20 – 25 PSI</span></div>
+    <div class="qz-opt" onclick="answer(this,15,true)"><span class="qz-opt-letter">C</span><span class="qz-opt-text">30 – 36 PSI</span></div>
+    <div class="qz-opt" onclick="answer(this,15,false)"><span class="qz-opt-letter">D</span><span class="qz-opt-text">40 – 50 PSI</span></div>
+  </div>
+  <div class="qz-feedback" id="fb15"><span class="qz-feedback-icon"></span><span id="fb15-text"></span></div>
+  <button class="qz-next" id="next15" onclick="showResult()">Ver mis resultados 🏁</button>
+</div>
+
+<!-- RESULTADO FINAL -->
+<div class="qz-card" id="qz-result-card">
+  <div class="qz-result" id="qz-result">
+    <div class="qz-result-circle" id="result-circle"></div>
+    <h2 id="result-title"></h2>
+    <p id="result-msg"></p>
+    <div class="qz-result-grid" id="result-grid"></div>
+    <button class="qz-retry-btn" onclick="retryQuiz()">🔄 Intentar de nuevo</button>
+  </div>
+</div>
+
+</div><!-- /qz-wrap -->
+
+<script>
+var score=0;
+var answers={};
+var timers={};
+var currentQ=0;
+var timerInterval=null;
+var timeLeft=30;
+
+var feedbacks={
+  1:{ok:"✅ ¡Correcto! Las 4 fases son: Admisión → Compresión → Explosión (Potencia) → Escape.",no:"❌ Incorrecto. El orden correcto es: Admisión → Compresión → Explosión → Escape."},
+  2:{ok:"✅ ¡Correcto! El cigüeñal transforma el movimiento lineal de los pistones en rotación.",no:"❌ Incorrecto. Es el cigüeñal quien realiza esta función esencial en el motor."},
+  3:{ok:"✅ ¡Correcto! El humo blanco continuo indica refrigerante quemándose — posible junta de culata dañada.",no:"❌ Incorrecto. El humo blanco continuo indica refrigerante ingresando al motor, no aceite ni combustible."},
+  4:{ok:"✅ ¡Correcto! El ABS evita el bloqueo de ruedas para que el conductor mantenga el control de dirección.",no:"❌ Incorrecto. El ABS evita el bloqueo — por eso el pedal vibra, es normal y se debe mantener pisado."},
+  5:{ok:"✅ ¡Correcto! Un pedal que llega al piso indica falla grave en el sistema de frenos. No se puede practicar.",no:"❌ Incorrecto. Esta es una situación de riesgo extremo — el vehículo no debe salir hasta revisión en taller."},
+  6:{ok:"✅ ¡Correcto! Siempre primero el cable rojo (+) a la batería descargada para evitar chispas peligrosas.",no:"❌ Incorrecto. El primer cable siempre es el ROJO (+) en la batería descargada. El orden es muy importante."},
+  7:{ok:"✅ ¡Correcto! La luz roja de aceite indica presión baja — riesgo de daño irreversible al motor en segundos.",no:"❌ Incorrecto. La luz roja de aceite es una emergencia — hay que detener el motor de inmediato."},
+  8:{ok:"✅ ¡Correcto! El primer número siempre indica el ancho del neumático en milímetros.",no:"❌ Incorrecto. En la secuencia 205/55 R16, el 205 indica el ancho del neumático en milímetros."},
+  9:{ok:"✅ ¡Correcto! El mínimo legal en Ecuador es 1,6 mm — aunque se recomienda cambiar a los 3 mm.",no:"❌ Incorrecto. La profundidad mínima legal en Ecuador es de 1,6 mm de dibujo en el neumático."},
+  10:{ok:"✅ ¡Correcto! El nivel bajo puede indicar fuga en el sistema o pastillas muy desgastadas. Ambos son serios.",no:"❌ Incorrecto. Un nivel bajo de líquido de frenos siempre debe investigarse — puede haber fuga o desgaste grave."},
+  11:{ok:"✅ ¡Correcto! En vehículos de instrucción se recomienda cada 5.000 km por el uso intensivo.",no:"❌ Incorrecto. En vehículos de instrucción, el aceite debe cambiarse cada 5.000 km por la exigencia del trabajo."},
+  12:{ok:"✅ ¡Correcto! La correa de distribución sincroniza el motor — si se rompe puede destruirlo completamente.",no:"❌ Incorrecto. Es la correa de distribución — el mantenimiento más crítico y costoso si se descuida."},
+  13:{ok:"✅ ¡Correcto! El humo azul/gris indica que el motor está quemando aceite — anillos o sellos desgastados.",no:"❌ Incorrecto. El humo azul o gris es señal de que el motor consume aceite — requiere revisión urgente."},
+  14:{ok:"✅ ¡Correcto! El chirrido metálico al frenar es la señal clásica de que las pastillas están al límite.",no:"❌ Incorrecto. El chirrido metálico al frenar indica pastillas de freno desgastadas — no se debe seguir circulando."},
+  15:{ok:"✅ ¡Correcto! El rango estándar para vehículos de pasajeros es 30–36 PSI. Verificar siempre con el neumático frío.",no:"❌ Incorrecto. La presión correcta está entre 30 y 36 PSI para la mayoría de vehículos de pasajeros."}
+};
+
+function startQuiz(){
+  document.getElementById('qz-inicio').classList.remove('active');
+  document.getElementById('qz-progress-wrap').style.display='flex';
+  showQ(1);
+}
+
+function showQ(n){
+  currentQ=n;
+  var card=document.getElementById('q'+n);
+  card.classList.add('active');
+  updateProgress(n);
+  startTimer(n);
+}
+
+function updateProgress(n){
+  var pct=Math.round(((n-1)/15)*100);
+  document.getElementById('qz-pfill').style.width=pct+'%';
+  document.getElementById('qz-current').textContent=n-1;
+}
+
+function startTimer(n){
+  clearInterval(timerInterval);
+  timeLeft=30;
+  document.getElementById('qz-timer-fill').style.width='100%';
+  document.getElementById('qz-timer-text').textContent=30;
+  timerInterval=setInterval(function(){
+    timeLeft--;
+    var pct=(timeLeft/30)*100;
+    document.getElementById('qz-timer-fill').style.width=pct+'%';
+    document.getElementById('qz-timer-text').textContent=timeLeft;
+    if(timeLeft<=10){document.getElementById('qz-timer-fill').style.background='#D40000';}
+    else{document.getElementById('qz-timer-fill').style.background='#1A5C3A';}
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      timeExpired(n);
+    }
+  },1000);
+}
+
+function timeExpired(n){
+  var opts=document.querySelectorAll('#q'+n+' .qz-opt');
+  opts.forEach(function(o){o.classList.add('disabled');});
+  answers[n]=false;
+  var fb=document.getElementById('fb'+n);
+  fb.className='qz-feedback show no';
+  fb.querySelector('.qz-feedback-icon').textContent='⏰';
+  document.getElementById('fb'+n+'-text').textContent='¡Se acabó el tiempo! '+feedbacks[n].no.replace('❌ Incorrecto. ','');
+  document.getElementById('next'+n).classList.add('show');
+}
+
+function answer(el,n,correct){
+  if(answers[n]!==undefined)return;
+  clearInterval(timerInterval);
+  answers[n]=correct;
+  if(correct)score++;
+  var opts=el.parentElement.querySelectorAll('.qz-opt');
+  opts.forEach(function(o){o.classList.add('disabled');});
+  el.classList.add(correct?'correct':'incorrect');
+  var fb=document.getElementById('fb'+n);
+  fb.className='qz-feedback show '+(correct?'ok':'no');
+  fb.querySelector('.qz-feedback-icon').textContent=correct?'✅':'❌';
+  document.getElementById('fb'+n+'-text').textContent=correct?feedbacks[n].ok:feedbacks[n].no;
+  document.getElementById('next'+n).classList.add('show');
+}
+
+function nextQ(n){
+  document.getElementById('q'+(n-1)).classList.remove('active');
+  showQ(n);
+}
+
+function showResult(){
+  clearInterval(timerInterval);
+  document.getElementById('q15').classList.remove('active');
+  document.getElementById('qz-progress-wrap').style.display='none';
+  var card=document.getElementById('qz-result-card');
+  card.classList.add('active');
+  var result=document.getElementById('qz-result');
+  result.style.display='block';
+  var pct=Math.round((score/15)*100);
+  var circle=document.getElementById('result-circle');
+  var color=score>=12?'#1A5C3A':score>=10?'#C8980A':'#D40000';
+  var bg=score>=12?'#EDFAF3':score>=10?'#FFFBEB':'#FFEBEB';
+  circle.style.background=bg;
+  circle.style.border='4px solid '+color;
+  circle.innerHTML='<div class="score" style="color:'+color+'">'+score+'</div><div class="total" style="color:'+color+'">de 15</div>';
+  var title=document.getElementById('result-title');
+  var msg=document.getElementById('result-msg');
+  if(score>=13){title.textContent='🏆 ¡Excelente dominio!';title.style.color='#1A5C3A';msg.textContent='Tienes un conocimiento sobresaliente de mecánica básica. ¡Eres un instructor preparado!';}
+  else if(score>=10){title.textContent='✅ ¡Aprobado!';title.style.color='#C8980A';msg.textContent='Buen conocimiento de los sistemas del vehículo. Repasa los temas donde tuviste dificultad.';}
+  else{title.textContent='📚 Sigue practicando';title.style.color='#D40000';msg.textContent='Te recomendamos repasar la Unidad 4 de Mecánica Básica e intentarlo de nuevo.';}
+  var grid=document.getElementById('result-grid');
+  var cats=[
+    {name:'Motor',q:[1,2,3],icon:'🔩'},
+    {name:'Frenos',q:[4,5],icon:'🛑'},
+    {name:'Eléctrico',q:[6,7],icon:'⚡'},
+    {name:'Neumáticos',q:[8,9],icon:'🔘'},
+    {name:'Fluidos',q:[10,15],icon:'🛢️'},
+    {name:'Mantenimiento',q:[11,12],icon:'🔧'},
+    {name:'Diagnóstico',q:[13,14],icon:'⚠️'}
+  ];
+  grid.innerHTML='';
+  cats.forEach(function(cat){
+    var correct=cat.q.filter(function(q){return answers[q]===true;}).length;
+    var total=cat.q.length;
+    var ok=correct===total;
+    var div=document.createElement('div');
+    div.className='qz-result-item';
+    div.style.background=ok?'#EDFAF3':'#FFF3E0';
+    div.style.border='1px solid '+(ok?'#B8F0D3':'#FFD0A0');
+    div.style.color=ok?'#1A5C3A':'#944A00';
+    div.innerHTML=cat.icon+'<br>'+cat.name+'<br><strong>'+correct+'/'+total+'</strong>';
+    grid.appendChild(div);
+  });
+}
+
+function retryQuiz(){
+  score=0;answers={};currentQ=0;
+  clearInterval(timerInterval);
+  document.querySelectorAll('.qz-card').forEach(function(c){c.classList.remove('active');});
+  document.querySelectorAll('.qz-opt').forEach(function(o){o.className='qz-opt';o.style.pointerEvents='';});
+  document.querySelectorAll('.qz-feedback').forEach(function(f){f.className='qz-feedback';});
+  document.querySelectorAll('.qz-next').forEach(function(b){b.className='qz-next';});
+  document.getElementById('qz-result').style.display='none';
+  document.getElementById('qz-timer-fill').style.background='#1A5C3A';
+  document.getElementById('qz-inicio').classList.add('active');
+  document.getElementById('qz-progress-wrap').style.display='none';
+}
+</script>
